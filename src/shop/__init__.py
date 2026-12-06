@@ -29,8 +29,8 @@ class Cart:
         self.currency = currency
         self.items = []
 
-    def add(self, item, quantity=1):
-        self.items.append((item, quantity))
+    def add(self, product, quantity=1):
+        self.items.append((product, quantity))
 
     @classmethod
     def from_items(cls, owner, items):
