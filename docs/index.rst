@@ -1,0 +1,7 @@
+shop
+====
+
+.. toctree::
+
+   api
+   guide
