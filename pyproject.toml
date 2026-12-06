@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shop"
+version = "0.1.0"
+description = "A tiny fake package for trying sigdrift."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+docs = ["sigdrift>=0.4.1", "sphinx>=7.3", "myst-parser"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shop"]
+
+[tool.sigdrift]
+paths = ["docs"]
