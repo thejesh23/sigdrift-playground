@@ -1,0 +1,8 @@
+# sigdrift runs from your own environment, so install the package first:
+#   pip install -e ".[docs]" pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/thejesh23/sigdrift
+    rev: v0.4.1
+    hooks:
+      - id: sigdrift
+        args: [docs/]

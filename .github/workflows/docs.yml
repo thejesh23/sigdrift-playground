@@ -1,0 +1,29 @@
+name: Docs
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  sigdrift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[docs]"
+      # Each finding becomes an annotation on its docs line in the PR.
+      - run: sigdrift docs/ --format github
+
+  sphinx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[docs]"
+      # -W turns sigdrift's warnings (and any others) into a failed build.
+      - run: sphinx-build -W -b html docs _build
